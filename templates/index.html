@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flask ML Driving Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div>
+        <h1>ML Driving Simulator</h1>
+        <p>Evolution-style training on a top-down race track. Grass and leaving the course are penalties.</p>
+      </div>
+      <div class="controls">
+        <button id="pauseBtn">Pause</button>
+        <button id="resumeBtn">Resume</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="viewer-card">
+        <canvas id="simCanvas" width="1040" height="660"></canvas>
+      </div>
+
+      <aside class="panel">
+        <section class="metric-card">
+          <h2>Live status</h2>
+          <div class="metric-grid" id="metrics"></div>
+        </section>
+
+        <section class="metric-card">
+          <h2>Sensors</h2>
+          <div class="sensor-list" id="sensors"></div>
+        </section>
+
+        <section class="metric-card">
+          <h2>Recent episodes</h2>
+          <div id="history" class="history-list"></div>
+        </section>
+
+        <section class="metric-card">
+          <h2>Best runs</h2>
+          <div id="bestRuns" class="history-list"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

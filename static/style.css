@@ -1,0 +1,123 @@
+:root {
+  --bg: #0b1220;
+  --card: #131d2f;
+  --card-2: #1a2740;
+  --text: #edf2ff;
+  --muted: #9fb0d1;
+  --line: #2b3a59;
+  --accent: #58a6ff;
+  --good: #40c463;
+  --warn: #ffb86b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(circle at top, #12203d, var(--bg));
+  color: var(--text);
+}
+.page {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.topbar h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+}
+.controls { display: flex; gap: 10px; }
+button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover { background: var(--card-2); }
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr;
+  gap: 18px;
+}
+.viewer-card, .metric-card {
+  background: rgba(19, 29, 47, 0.94);
+  border: 1px solid rgba(75, 95, 135, 0.45);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+}
+.viewer-card { padding: 16px; }
+#simCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: #7eb26d;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.metric-card {
+  padding: 16px;
+}
+.metric-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.metric-item {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.metric-item .label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.metric-item .value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.sensor-list, .history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sensor-row, .history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.small {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}
